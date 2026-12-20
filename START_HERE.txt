@@ -1,0 +1,56 @@
+BERLIN RENTAL PRICE ESTIMATOR
+
+WINDOWS INSTALLATION
+
+1. Install Python 3.12 (64-bit):
+   https://www.python.org/downloads/windows/
+
+2. Enable the Python launcher during installation.
+
+3. Extract the entire ZIP archive.
+
+4. Double-click start.bat.
+
+5. Wait for dependency installation.
+   The first launch may take several minutes.
+
+6. The application will open automatically:
+   http://127.0.0.1:8501
+
+Keep the terminal open while using the application.
+
+To stop the application, press Ctrl+C.
+
+Internet is required for initial installation,
+online map tiles and address search.
+
+The trained model and prepared datasets are included.
+No scraping or retraining is required.
+
+Weekly automation can be enabled using install_scheduler.bat.
+
+AUTOMATIC WEEKLY UPDATES
+
+After successfully running start.bat:
+
+- Double-click install_scheduler.bat
+  to enable automatic weekly updates.
+
+- Schedule: Monday, 09:00 local time.
+
+- Double-click update_now.bat
+  to update the market manually.
+
+- Double-click remove_scheduler.bat
+  to disable automatic updates.
+
+- Logs are saved in the logs directory.
+- Historical snapshots are saved in data/history.
+- Backups are saved in data/backups.
+
+The scheduled task normally runs under the current
+Windows user account. The computer must be available
+and connected to the internet.
+
+Missed runs can start when the task becomes available.
+The application does not need to remain open.

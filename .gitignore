@@ -1,0 +1,34 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.ipynb_checkpoints/
+data/raw/
+
+# Automation artifacts
+logs/
+data/history/
+data/backups/
+automation/.weekly_lock/
+
+# Development backups
+dashboard/app_backup.py
+dashboard/app_before_*.py
+automation/weekly_pipeline_backup.sh
+
+# Temporary publication directories
+*.staged_*
+
+# CatBoost temporary files
+catboost_info/
+
+# Runtime locks
+automation/.pipeline.lock
+automation/.publication.lock
+
+# Development backups
+api/main_before_*.py
+automation/publish_results_backup.py
+
