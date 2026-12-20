@@ -1,0 +1,21 @@
+{
+  "pipeline_version": "1.0",
+  "input_sha256": "f6ba73189e262fca488cc458fe3903051cf541390d0aee5bb6f712f6e15ed273",
+  "input_rows": 1679,
+  "prepared_rows": 1669,
+  "review_rows": 10,
+  "template_descriptions": 1618,
+  "rent_type_counts": {
+    "unknown": 1668,
+    "cold": 1
+  },
+  "missing_street": 307,
+  "area_precision_corrections": 1,
+  "potential_duplicate_rows": 4,
+  "review_reasons": {
+    "explicit_warm_amount_differs_from_price_field": 3,
+    "shared_housing_scope_review": 3,
+    "exchange_offer": 2,
+    "room_offer": 2
+  }
+}

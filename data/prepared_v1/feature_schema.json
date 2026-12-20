@@ -1,0 +1,39 @@
+{
+  "target": "rent_eur",
+  "candidate_features": [
+    "area_m2_checked",
+    "rooms",
+    "postal_code",
+    "locality",
+    "mentions_balcony",
+    "mentions_terrace",
+    "mentions_garden",
+    "mentions_new_build",
+    "mentions_furnishing",
+    "mentions_time_limit",
+    "mentions_wbs",
+    "mentions_rent_incentive"
+  ],
+  "split_group": "split_group_id",
+  "interpretation": "advertised price of unknown basis for most rows, not legal/fair rent",
+  "exclude_from_features": [
+    "price_per_m2",
+    "price_per_m2_checked",
+    "price_per_m2_original",
+    "rent_eur",
+    "title",
+    "description",
+    "listing_id",
+    "url",
+    "page_number",
+    "parsed_at",
+    "warm_rent_eur_evidence"
+  ],
+  "notes": [
+    "Mention flags are title evidence, not confirmed amenities.",
+    "Do not impute or scale before train/test split.",
+    "Use grouped splitting; this snapshot does not support temporal validation.",
+    "WBS and temporary rentals remain present and require segment analysis.",
+    "Unknown rent basis is not resolved by this pipeline."
+  ]
+}

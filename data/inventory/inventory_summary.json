@@ -1,0 +1,12 @@
+{
+  "updated_at": "2026-12-19T18:13:31.407371+00:00",
+  "observed_listings": 2000,
+  "total_inventory": 2160,
+  "active_inventory": 2000,
+  "status_counts": {
+    "ACTIVE": 1829,
+    "NEW": 160,
+    "MISSING": 160,
+    "UPDATED": 11
+  }
+}

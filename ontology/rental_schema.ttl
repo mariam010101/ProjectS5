@@ -1,0 +1,111 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rental: <https://example.org/berlin-rental#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+rental:Apartment a owl:Class ;
+    rdfs:label "Apartment" ;
+    rdfs:subClassOf rental:RentalProperty .
+
+rental:Ontology a owl:Ontology .
+
+rental:advertisedRentEUR a owl:DatatypeProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range xsd:double .
+
+rental:areaM2 a owl:DatatypeProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range xsd:double .
+
+rental:distanceToCenterKm a owl:DatatypeProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range xsd:double .
+
+rental:distanceToMetroKm a owl:DatatypeProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range xsd:double .
+
+rental:distanceToUniversityKm a owl:DatatypeProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range xsd:double .
+
+rental:geoPrecision a owl:DatatypeProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range xsd:string .
+
+rental:hasApartmentSize a owl:ObjectProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range rental:ApartmentSize .
+
+rental:hasCentrality a owl:ObjectProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range rental:Centrality .
+
+rental:hasMetroAccessibility a owl:ObjectProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range rental:MetroAccessibility .
+
+rental:hasUniversityProximity a owl:ObjectProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range rental:UniversityProximity .
+
+rental:latitude a owl:DatatypeProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range xsd:double .
+
+rental:locatedInDistrict a owl:ObjectProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range rental:District .
+
+rental:locatedInPostalArea a owl:ObjectProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range rental:PostalArea .
+
+rental:longitude a owl:DatatypeProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range xsd:double .
+
+rental:rentType a owl:DatatypeProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range xsd:string .
+
+rental:rooms a owl:DatatypeProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range xsd:double .
+
+rental:wbsReviewRequired a owl:DatatypeProperty ;
+    rdfs:domain rental:RentalProperty ;
+    rdfs:range xsd:boolean .
+
+rental:ApartmentSize a owl:Class ;
+    rdfs:label "ApartmentSize" .
+
+rental:Centrality a owl:Class ;
+    rdfs:label "Centrality" ;
+    rdfs:subClassOf rental:Accessibility .
+
+rental:District a owl:Class ;
+    rdfs:label "District" ;
+    rdfs:subClassOf rental:Location .
+
+rental:MetroAccessibility a owl:Class ;
+    rdfs:label "MetroAccessibility" ;
+    rdfs:subClassOf rental:Accessibility .
+
+rental:PostalArea a owl:Class ;
+    rdfs:label "PostalArea" ;
+    rdfs:subClassOf rental:Location .
+
+rental:UniversityProximity a owl:Class ;
+    rdfs:label "UniversityProximity" ;
+    rdfs:subClassOf rental:Accessibility .
+
+rental:Location a owl:Class ;
+    rdfs:label "Location" .
+
+rental:Accessibility a owl:Class ;
+    rdfs:label "Accessibility" .
+
+rental:RentalProperty a owl:Class ;
+    rdfs:label "RentalProperty" .
+
