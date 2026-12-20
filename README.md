@@ -3,6 +3,7 @@
 
 **Algorithmic Rental Housing Market Fair-Price Estimator**  
 Academic group project · Berlin, Germany
+Group Members · Mariam Ghevondyan and Maria Danielyan
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
