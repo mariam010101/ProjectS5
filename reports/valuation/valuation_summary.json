@@ -1,0 +1,20 @@
+{
+  "valuated_listings": 1628,
+  "excluded_from_valuation": 41,
+  "calibration_rows": 1301,
+  "test_rows": 327,
+  "residual_mean_eur": 41.50421518461957,
+  "residual_std_eur": 492.1452207226467,
+  "relative_interval_lower": -0.36231569345720493,
+  "relative_interval_upper": 0.41301751035417206,
+  "test_interval_coverage_percent": 89.60244648318043,
+  "price_status_counts": {
+    "Fair range": 1464,
+    "Overpriced": 86,
+    "Underpriced": 78
+  },
+  "isolation_anomalies": 90,
+  "text_indicator_listings": 0,
+  "review_queue_size": 230,
+  "high_priority_reviews": 0
+}

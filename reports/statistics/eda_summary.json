@@ -1,0 +1,17 @@
+{
+  "rows": 1689,
+  "columns": 58,
+  "postal_codes": 184,
+  "median_rent_eur": 1209.0,
+  "median_eur_m2": 20.0,
+  "median_area_m2": 63.0,
+  "rent_std_eur": 856.9941329578429,
+  "rent_types": {
+    "unknown": 1688,
+    "cold": 1
+  },
+  "missing_rooms": 0,
+  "missing_street": 288,
+  "price_area_pearson": 0.8245064544731585,
+  "postal_codes_with_10_valid_prices_per_m2": 66
+}

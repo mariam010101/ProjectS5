@@ -1,0 +1,14 @@
+{
+  "total_listings": 1628,
+  "berlin_median_price_per_m2": 20.309475806451612,
+  "berlin_median_rent_eur": 1236.0,
+  "berlin_rent_std_eur": 852.7174218065325,
+  "district_count": 12,
+  "postal_code_count": 182,
+  "postal_codes_sufficient_sample": 55,
+  "postal_codes_insufficient_sample": 127,
+  "minimum_postal_sample": 10,
+  "minimum_district_sample": 30,
+  "ontology_triples": 31508,
+  "target_definition": "Advertised monthly rent, rent type mostly unknown"
+}

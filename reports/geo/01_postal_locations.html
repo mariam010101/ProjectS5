@@ -1,0 +1,3233 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a718ae128f4222bc89a5c7e4311ec8a3 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_a718ae128f4222bc89a5c7e4311ec8a3" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a718ae128f4222bc89a5c7e4311ec8a3 = L.map(
+                "map_a718ae128f4222bc89a5c7e4311ec8a3",
+                {
+                    center: [52.52, 13.405],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6979ed673a3bc964d2dbb1a1122d34ba = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6979ed673a3bc964d2dbb1a1122d34ba.addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            var circle_marker_d8a8a59d2fc4c14c6d41bdc640b63b06 = L.circleMarker(
+                [52.5323, 13.3846],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.744562646538029, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_d8a8a59d2fc4c14c6d41bdc640b63b06.bindTooltip(
+                `<div>
+                     Postal code: 10115 | Listings: 33
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ec31954aea7629d401653c8ee030bc1 = L.circleMarker(
+                [52.517, 13.3872],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.32455532033676, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_1ec31954aea7629d401653c8ee030bc1.bindTooltip(
+                `<div>
+                     Postal code: 10117 | Listings: 40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ff3d99eb589e1037f61c2d143efeb22 = L.circleMarker(
+                [52.5305, 13.4053],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.82842712474619, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_0ff3d99eb589e1037f61c2d143efeb22.bindTooltip(
+                `<div>
+                     Postal code: 10119 | Listings: 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bc941f8d61f12e756b3fe681fdaf8b95 = L.circleMarker(
+                [52.5213, 13.4096],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_bc941f8d61f12e756b3fe681fdaf8b95.bindTooltip(
+                `<div>
+                     Postal code: 10178 | Listings: 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ead25c30c226822097e827ee0d59ef06 = L.circleMarker(
+                [52.5122, 13.4164],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.898979485566356, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_ead25c30c226822097e827ee0d59ef06.bindTooltip(
+                `<div>
+                     Postal code: 10179 | Listings: 24
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1d2542b414524f491918554b7dfecec7 = L.circleMarker(
+                [52.5123, 13.4394],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.65685424949238, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_1d2542b414524f491918554b7dfecec7.bindTooltip(
+                `<div>
+                     Postal code: 10243 | Listings: 32
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_91816929c47cb9a0207095f9c317207d = L.circleMarker(
+                [52.5007, 13.4647],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.291502622129181, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_91816929c47cb9a0207095f9c317207d.bindTooltip(
+                `<div>
+                     Postal code: 10245 | Listings: 28
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4a9cf1de70511d714c103b82d28b07a9 = L.circleMarker(
+                [52.5161, 13.4656],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_4a9cf1de70511d714c103b82d28b07a9.bindTooltip(
+                `<div>
+                     Postal code: 10247 | Listings: 36
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_49eb241235f982956c503d2eacc02064 = L.circleMarker(
+                [52.5238, 13.4428],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.358898943540674, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_49eb241235f982956c503d2eacc02064.bindTooltip(
+                `<div>
+                     Postal code: 10249 | Listings: 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_766684bd49d5931813183705a3903a54 = L.circleMarker(
+                [52.5132, 13.5148],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.123105625617661, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_766684bd49d5931813183705a3903a54.bindTooltip(
+                `<div>
+                     Postal code: 10315 | Listings: 17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ee3ac3ae3f4a39ef79ce5be1d0f0e54 = L.circleMarker(
+                [52.4979, 13.4908],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.741657386773941, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_8ee3ac3ae3f4a39ef79ce5be1d0f0e54.bindTooltip(
+                `<div>
+                     Postal code: 10317 | Listings: 14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c489f6a83e794b8214c9a34d39c87445 = L.circleMarker(
+                [52.4835, 13.5287],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.898979485566356, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_c489f6a83e794b8214c9a34d39c87445.bindTooltip(
+                `<div>
+                     Postal code: 10318 | Listings: 24
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ada6c8fda475062c4ab2e693ceedcd3 = L.circleMarker(
+                [52.4992, 13.5188],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.3166247903554, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_4ada6c8fda475062c4ab2e693ceedcd3.bindTooltip(
+                `<div>
+                     Postal code: 10319 | Listings: 11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2fa071e88a286d7321217c0ef827b912 = L.circleMarker(
+                [52.5206, 13.4969],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_2fa071e88a286d7321217c0ef827b912.bindTooltip(
+                `<div>
+                     Postal code: 10365 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_915007a656fc8ead6513230ed5f7a001 = L.circleMarker(
+                [52.5246, 13.4821],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.449489742783178, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_915007a656fc8ead6513230ed5f7a001.bindTooltip(
+                `<div>
+                     Postal code: 10367 | Listings: 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ff6511c6411a75d5043d7d9b40f93ea5 = L.circleMarker(
+                [52.5352, 13.4257],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_ff6511c6411a75d5043d7d9b40f93ea5.bindTooltip(
+                `<div>
+                     Postal code: 10405 | Listings: 9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5459686f6cb3f6483bca399051eef421 = L.circleMarker(
+                [52.5336, 13.4492],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_5459686f6cb3f6483bca399051eef421.bindTooltip(
+                `<div>
+                     Postal code: 10407 | Listings: 16
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ad3b4dd81172283c62bf283264e0fd62 = L.circleMarker(
+                [52.5443, 13.4414],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_ad3b4dd81172283c62bf283264e0fd62.bindTooltip(
+                `<div>
+                     Postal code: 10409 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4af8846d06c336060a2f5f1c37614af2 = L.circleMarker(
+                [52.5378, 13.4112],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_4af8846d06c336060a2f5f1c37614af2.bindTooltip(
+                `<div>
+                     Postal code: 10435 | Listings: 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac726d3bba3649c7162768fad7b57da7 = L.circleMarker(
+                [52.5449, 13.4126],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.898979485566356, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_ac726d3bba3649c7162768fad7b57da7.bindTooltip(
+                `<div>
+                     Postal code: 10437 | Listings: 24
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bba452491acbd82d3ef977fbbe71246d = L.circleMarker(
+                [52.5522, 13.4121],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.242640687119285, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_bba452491acbd82d3ef977fbbe71246d.bindTooltip(
+                `<div>
+                     Postal code: 10439 | Listings: 18
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_03a72181ea4c3ad25c0f8344b46de51c = L.circleMarker(
+                [52.5307, 13.3372],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_03a72181ea4c3ad25c0f8344b46de51c.bindTooltip(
+                `<div>
+                     Postal code: 10551 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e66b3951b468523cfa5d2d09535c3672 = L.circleMarker(
+                [52.5305, 13.3215],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_e66b3951b468523cfa5d2d09535c3672.bindTooltip(
+                `<div>
+                     Postal code: 10553 | Listings: 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d54de3ddfac012b61a2c8f20731caab1 = L.circleMarker(
+                [52.5215, 13.3355],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_d54de3ddfac012b61a2c8f20731caab1.bindTooltip(
+                `<div>
+                     Postal code: 10555 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_889d0cf30da2a93621126f73bd82de5f = L.circleMarker(
+                [52.5233, 13.3594],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.403124237432849, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_889d0cf30da2a93621126f73bd82de5f.bindTooltip(
+                `<div>
+                     Postal code: 10557 | Listings: 41
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_09ba97856a30bc74acaef59ba287c9c9 = L.circleMarker(
+                [52.5301, 13.3499],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.82842712474619, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_09ba97856a30bc74acaef59ba287c9c9.bindTooltip(
+                `<div>
+                     Postal code: 10559 | Listings: 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e5c26d06afc2838fd403733a51df7f36 = L.circleMarker(
+                [52.5152, 13.3057],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_e5c26d06afc2838fd403733a51df7f36.bindTooltip(
+                `<div>
+                     Postal code: 10585 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eb308f816fb344195d93f36fb7ea0c1f = L.circleMarker(
+                [52.5184, 13.3195],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.3166247903554, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_eb308f816fb344195d93f36fb7ea0c1f.bindTooltip(
+                `<div>
+                     Postal code: 10587 | Listings: 11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3dd53ba1e517cd0fcb8da3ea5549bb20 = L.circleMarker(
+                [52.5276, 13.3057],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.449489742783178, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_3dd53ba1e517cd0fcb8da3ea5549bb20.bindTooltip(
+                `<div>
+                     Postal code: 10589 | Listings: 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac5b437d6ba878144211b2b65bded4a3 = L.circleMarker(
+                [52.5088, 13.3274],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_ac5b437d6ba878144211b2b65bded4a3.bindTooltip(
+                `<div>
+                     Postal code: 10623 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5d60b5d2a45aec929afd90d0cebcd7e3 = L.circleMarker(
+                [52.5095, 13.3147],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_5d60b5d2a45aec929afd90d0cebcd7e3.bindTooltip(
+                `<div>
+                     Postal code: 10625 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_034ca8d4572de0dd09248725f8000413 = L.circleMarker(
+                [52.508, 13.303],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.464101615137754, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_034ca8d4572de0dd09248725f8000413.bindTooltip(
+                `<div>
+                     Postal code: 10627 | Listings: 12
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_914eb7676274c44fc3e3c50131cc290e = L.circleMarker(
+                [52.5028, 13.3086],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_914eb7676274c44fc3e3c50131cc290e.bindTooltip(
+                `<div>
+                     Postal code: 10629 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f436f36f67e40f4dc31952089b8ea2c = L.circleMarker(
+                [52.4967, 13.3138],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_5f436f36f67e40f4dc31952089b8ea2c.bindTooltip(
+                `<div>
+                     Postal code: 10707 | Listings: 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_22d04a62a10131c006b412161dadebc0 = L.circleMarker(
+                [52.4939, 13.3031],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.449489742783178, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_22d04a62a10131c006b412161dadebc0.bindTooltip(
+                `<div>
+                     Postal code: 10709 | Listings: 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_15b95adba423b51464071192bbed44b4 = L.circleMarker(
+                [52.4981, 13.2905],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_15b95adba423b51464071192bbed44b4.bindTooltip(
+                `<div>
+                     Postal code: 10711 | Listings: 9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f998c0de63119dea730d777b651cc8e5 = L.circleMarker(
+                [52.4851, 13.3133],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f998c0de63119dea730d777b651cc8e5.bindTooltip(
+                `<div>
+                     Postal code: 10713 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc64660f40a45cfe924a18b44cd97694 = L.circleMarker(
+                [52.4824, 13.3289],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.449489742783178, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_dc64660f40a45cfe924a18b44cd97694.bindTooltip(
+                `<div>
+                     Postal code: 10715 | Listings: 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f56a0610d647e2b458804766589fe9a1 = L.circleMarker(
+                [52.4908, 13.3275],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f56a0610d647e2b458804766589fe9a1.bindTooltip(
+                `<div>
+                     Postal code: 10717 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fca6929e1b30c0c8134c8719d4c67868 = L.circleMarker(
+                [52.4988, 13.3257],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_fca6929e1b30c0c8134c8719d4c67868.bindTooltip(
+                `<div>
+                     Postal code: 10719 | Listings: 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cb993bd603df5dabce841750df0491e1 = L.circleMarker(
+                [52.4975, 13.3427],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_cb993bd603df5dabce841750df0491e1.bindTooltip(
+                `<div>
+                     Postal code: 10777 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4c86d1b3aaf5695f09cc1f7632840cdd = L.circleMarker(
+                [52.4921, 13.3395],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_4c86d1b3aaf5695f09cc1f7632840cdd.bindTooltip(
+                `<div>
+                     Postal code: 10779 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fef1239b3026b76ccd37716e32da7294 = L.circleMarker(
+                [52.4936, 13.3529],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_fef1239b3026b76ccd37716e32da7294.bindTooltip(
+                `<div>
+                     Postal code: 10781 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2c9652a74f46049d01cc33ae58229874 = L.circleMarker(
+                [52.4964, 13.3624],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_2c9652a74f46049d01cc33ae58229874.bindTooltip(
+                `<div>
+                     Postal code: 10783 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_04f2f868909ca27d37a7514e5b713ce6 = L.circleMarker(
+                [52.5073, 13.3643],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.872983346207417, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_04f2f868909ca27d37a7514e5b713ce6.bindTooltip(
+                `<div>
+                     Postal code: 10785 | Listings: 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_46e30e163d908ad625c498866cea6e86 = L.circleMarker(
+                [52.5017, 13.3377],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_46e30e163d908ad625c498866cea6e86.bindTooltip(
+                `<div>
+                     Postal code: 10789 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4bc87f22e880e3c9e6c8a02dcf36aaf7 = L.circleMarker(
+                [52.4873, 13.3509],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_4bc87f22e880e3c9e6c8a02dcf36aaf7.bindTooltip(
+                `<div>
+                     Postal code: 10823 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9bedfb2e2b7dbd034e8ae0004dd3278 = L.circleMarker(
+                [52.4838, 13.3413],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_a9bedfb2e2b7dbd034e8ae0004dd3278.bindTooltip(
+                `<div>
+                     Postal code: 10825 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_91b92f7341185f94e1641ddd1801d1ce = L.circleMarker(
+                [52.4838, 13.3543],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_91b92f7341185f94e1641ddd1801d1ce.bindTooltip(
+                `<div>
+                     Postal code: 10827 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3fbbca16c21c12cd542a94a6bca1fb0b = L.circleMarker(
+                [52.4761, 13.3607],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_3fbbca16c21c12cd542a94a6bca1fb0b.bindTooltip(
+                `<div>
+                     Postal code: 10829 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a61d8b195d16d0463b69439ef6419f9 = L.circleMarker(
+                [52.4926, 13.3975],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_7a61d8b195d16d0463b69439ef6419f9.bindTooltip(
+                `<div>
+                     Postal code: 10961 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8a7d54f0cfcc3120d5e4d8b07b5a89d7 = L.circleMarker(
+                [52.5003, 13.3813],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.82842712474619, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_8a7d54f0cfcc3120d5e4d8b07b5a89d7.bindTooltip(
+                `<div>
+                     Postal code: 10963 | Listings: 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b186718986a373207d9dc0b9116d84b3 = L.circleMarker(
+                [52.4855, 13.3946],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_b186718986a373207d9dc0b9116d84b3.bindTooltip(
+                `<div>
+                     Postal code: 10965 | Listings: 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f196d545d34493e7b854ecf2d23c1701 = L.circleMarker(
+                [52.4905, 13.4164],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.741657386773941, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f196d545d34493e7b854ecf2d23c1701.bindTooltip(
+                `<div>
+                     Postal code: 10967 | Listings: 14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b1f0fab6b09bdd6c6fe83d05abb77ba0 = L.circleMarker(
+                [52.5025, 13.4012],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.449489742783178, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_b1f0fab6b09bdd6c6fe83d05abb77ba0.bindTooltip(
+                `<div>
+                     Postal code: 10969 | Listings: 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e92fe43cd637d5cd06c0cb0c14899a65 = L.circleMarker(
+                [52.5009, 13.4356],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.60555127546399, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_e92fe43cd637d5cd06c0cb0c14899a65.bindTooltip(
+                `<div>
+                     Postal code: 10997 | Listings: 13
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_415acfaae3ca0b47486cbcbf329cd43b = L.circleMarker(
+                [52.4969, 13.4266],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_415acfaae3ca0b47486cbcbf329cd43b.bindTooltip(
+                `<div>
+                     Postal code: 10999 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_15c49c3b4c116e579b255f00ccf90ab1 = L.circleMarker(
+                [52.4799, 13.4371],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_15c49c3b4c116e579b255f00ccf90ab1.bindTooltip(
+                `<div>
+                     Postal code: 12043 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e839e902974841355c34eb486af79983 = L.circleMarker(
+                [52.4855, 13.4392],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_e839e902974841355c34eb486af79983.bindTooltip(
+                `<div>
+                     Postal code: 12045 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a81fe9cdeb112bed747be251a74d2027 = L.circleMarker(
+                [52.4905, 13.4285],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_a81fe9cdeb112bed747be251a74d2027.bindTooltip(
+                `<div>
+                     Postal code: 12047 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f735de72589df38af10c578b80987480 = L.circleMarker(
+                [52.4764, 13.422],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f735de72589df38af10c578b80987480.bindTooltip(
+                `<div>
+                     Postal code: 12049 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e1f0ff327979f12c1328f9e12629b4fd = L.circleMarker(
+                [52.4669, 13.4298],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.741657386773941, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_e1f0ff327979f12c1328f9e12629b4fd.bindTooltip(
+                `<div>
+                     Postal code: 12051 | Listings: 14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5424226a8aa1e834cd4559fe1108dcc9 = L.circleMarker(
+                [52.4768, 13.4325],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.82842712474619, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_5424226a8aa1e834cd4559fe1108dcc9.bindTooltip(
+                `<div>
+                     Postal code: 12053 | Listings: 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fee5045f610e583aaf00b645d719633 = L.circleMarker(
+                [52.4712, 13.4486],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.82842712474619, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_8fee5045f610e583aaf00b645d719633.bindTooltip(
+                `<div>
+                     Postal code: 12055 | Listings: 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1b604ad0a603498f125de2110fe741db = L.circleMarker(
+                [52.4684, 13.4633],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_1b604ad0a603498f125de2110fe741db.bindTooltip(
+                `<div>
+                     Postal code: 12057 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ea66ad86ba5b562093103ecdbe06d9d = L.circleMarker(
+                [52.4809, 13.4513],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_0ea66ad86ba5b562093103ecdbe06d9d.bindTooltip(
+                `<div>
+                     Postal code: 12059 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1fd4ff6e7c1f006740a52783217a52ee = L.circleMarker(
+                [52.4644, 13.4023],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_1fd4ff6e7c1f006740a52783217a52ee.bindTooltip(
+                `<div>
+                     Postal code: 12099 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c5b09a154aa3aa11ce0eeb1790a1ea00 = L.circleMarker(
+                [52.4785, 13.3791],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_c5b09a154aa3aa11ce0eeb1790a1ea00.bindTooltip(
+                `<div>
+                     Postal code: 12101 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fd7e2c490d2f6464380f9a1ae1bd982f = L.circleMarker(
+                [52.4641, 13.3747],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_fd7e2c490d2f6464380f9a1ae1bd982f.bindTooltip(
+                `<div>
+                     Postal code: 12103 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3685920027455abca80c88c5c146cfc9 = L.circleMarker(
+                [52.4492, 13.3714],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_3685920027455abca80c88c5c146cfc9.bindTooltip(
+                `<div>
+                     Postal code: 12105 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_260ea8e62dcaa8ca9544d0e0c6e444eb = L.circleMarker(
+                [52.4312, 13.3917],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_260ea8e62dcaa8ca9544d0e0c6e444eb.bindTooltip(
+                `<div>
+                     Postal code: 12107 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ade0a8a10e7fadb951e2e4af0ec95ce = L.circleMarker(
+                [52.4465, 13.3993],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_7ade0a8a10e7fadb951e2e4af0ec95ce.bindTooltip(
+                `<div>
+                     Postal code: 12109 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_927b98e6d3a2347ebb7bf8c97fbb1736 = L.circleMarker(
+                [52.4653, 13.3462],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_927b98e6d3a2347ebb7bf8c97fbb1736.bindTooltip(
+                `<div>
+                     Postal code: 12157 | Listings: 9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c78837d0479041c620f714d46494d9e9 = L.circleMarker(
+                [52.4737, 13.3369],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_c78837d0479041c620f714d46494d9e9.bindTooltip(
+                `<div>
+                     Postal code: 12159 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3875c42631e62e2736f78a8bd09ea05b = L.circleMarker(
+                [52.4704, 13.327],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_3875c42631e62e2736f78a8bd09ea05b.bindTooltip(
+                `<div>
+                     Postal code: 12161 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bdd10e817d712246b2fd03b069c4763a = L.circleMarker(
+                [52.4626, 13.3185],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_bdd10e817d712246b2fd03b069c4763a.bindTooltip(
+                `<div>
+                     Postal code: 12163 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d25803d58eaacf67def105c8fc7906b = L.circleMarker(
+                [52.4557, 13.3148],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_0d25803d58eaacf67def105c8fc7906b.bindTooltip(
+                `<div>
+                     Postal code: 12165 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5663b6eb78a82930156f837766dc82ff = L.circleMarker(
+                [52.4486, 13.3338],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_5663b6eb78a82930156f837766dc82ff.bindTooltip(
+                `<div>
+                     Postal code: 12167 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_576de5f59a735f09894ae10958742319 = L.circleMarker(
+                [52.4548, 13.3435],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_576de5f59a735f09894ae10958742319.bindTooltip(
+                `<div>
+                     Postal code: 12169 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f20668c21bf536d7820a02729d3125e9 = L.circleMarker(
+                [52.4444, 13.3096],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f20668c21bf536d7820a02729d3125e9.bindTooltip(
+                `<div>
+                     Postal code: 12203 | Listings: 9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7746d0e8d1dcd986e9e1e66e8540036a = L.circleMarker(
+                [52.434, 13.2945],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_7746d0e8d1dcd986e9e1e66e8540036a.bindTooltip(
+                `<div>
+                     Postal code: 12205 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_00e025a8d355e83a20562dc6d3653fbd = L.circleMarker(
+                [52.4199, 13.3133],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.449489742783178, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_00e025a8d355e83a20562dc6d3653fbd.bindTooltip(
+                `<div>
+                     Postal code: 12207 | Listings: 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34bf6d0d4f084e337fb189337b16aba3 = L.circleMarker(
+                [52.4395, 13.3462],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_34bf6d0d4f084e337fb189337b16aba3.bindTooltip(
+                `<div>
+                     Postal code: 12247 | Listings: 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4302c50940611c4991b24df6b187411f = L.circleMarker(
+                [52.4264, 13.3518],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_4302c50940611c4991b24df6b187411f.bindTooltip(
+                `<div>
+                     Postal code: 12249 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_584c171e6eb33be9f3fc7c447e663ce6 = L.circleMarker(
+                [52.4134, 13.375],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_584c171e6eb33be9f3fc7c447e663ce6.bindTooltip(
+                `<div>
+                     Postal code: 12277 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_17ea88a4660b17d7f1d1b3741649a1cd = L.circleMarker(
+                [52.4106, 13.3531],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_17ea88a4660b17d7f1d1b3741649a1cd.bindTooltip(
+                `<div>
+                     Postal code: 12279 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4d09769ae8edb21c18e8709c4dbba3e = L.circleMarker(
+                [52.4033, 13.4021],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.449489742783178, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_b4d09769ae8edb21c18e8709c4dbba3e.bindTooltip(
+                `<div>
+                     Postal code: 12305 | Listings: 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_52712fe08bd1c4f1b9e26255ff97482e = L.circleMarker(
+                [52.3886, 13.3907],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.449489742783178, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_52712fe08bd1c4f1b9e26255ff97482e.bindTooltip(
+                `<div>
+                     Postal code: 12307 | Listings: 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4eba960157c5a26ac164ae4833424ca = L.circleMarker(
+                [52.3905, 13.4171],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_b4eba960157c5a26ac164ae4833424ca.bindTooltip(
+                `<div>
+                     Postal code: 12309 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea108aa3ca4d0c1a39064b3afea592c4 = L.circleMarker(
+                [52.4509, 13.4281],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_ea108aa3ca4d0c1a39064b3afea592c4.bindTooltip(
+                `<div>
+                     Postal code: 12347 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0cee9a3974369f033a350b332c2f4660 = L.circleMarker(
+                [52.4253, 13.4221],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.3166247903554, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_0cee9a3974369f033a350b332c2f4660.bindTooltip(
+                `<div>
+                     Postal code: 12349 | Listings: 11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_877fe9dc9ee2e9ee18dbc8e2fa8e168d = L.circleMarker(
+                [52.4328, 13.4555],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_877fe9dc9ee2e9ee18dbc8e2fa8e168d.bindTooltip(
+                `<div>
+                     Postal code: 12351 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_58defe364d05e7d6970d0a8e621c17cd = L.circleMarker(
+                [52.4227, 13.4589],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_58defe364d05e7d6970d0a8e621c17cd.bindTooltip(
+                `<div>
+                     Postal code: 12353 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_50de2dbbcc84c7d96e08c44192b03d9b = L.circleMarker(
+                [52.411, 13.4978],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_50de2dbbcc84c7d96e08c44192b03d9b.bindTooltip(
+                `<div>
+                     Postal code: 12355 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_76db2207e9d83242e1de33159aa596b3 = L.circleMarker(
+                [52.4293, 13.4905],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_76db2207e9d83242e1de33159aa596b3.bindTooltip(
+                `<div>
+                     Postal code: 12357 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1506757056c6e89edfea8efb61bfb8e6 = L.circleMarker(
+                [52.4473, 13.4531],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_1506757056c6e89edfea8efb61bfb8e6.bindTooltip(
+                `<div>
+                     Postal code: 12359 | Listings: 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_47ca95d50c24134eb763e8561ce36635 = L.circleMarker(
+                [52.4866, 13.4672],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_47ca95d50c24134eb763e8561ce36635.bindTooltip(
+                `<div>
+                     Postal code: 12435 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_edf9b12b3aa2fd1f8ef951a989f44e2a = L.circleMarker(
+                [52.4624, 13.4817],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_edf9b12b3aa2fd1f8ef951a989f44e2a.bindTooltip(
+                `<div>
+                     Postal code: 12437 | Listings: 9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a27b2e7919307f1e5f707498cabd751 = L.circleMarker(
+                [52.4494, 13.5269],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.123105625617661, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_1a27b2e7919307f1e5f707498cabd751.bindTooltip(
+                `<div>
+                     Postal code: 12439 | Listings: 17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e71ea632b1375e5441285677c846d76 = L.circleMarker(
+                [52.4656, 13.528],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.898979485566356, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_0e71ea632b1375e5441285677c846d76.bindTooltip(
+                `<div>
+                     Postal code: 12459 | Listings: 24
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_646b2bd43a361175531455b42287a4cb = L.circleMarker(
+                [52.4437, 13.5052],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.82842712474619, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_646b2bd43a361175531455b42287a4cb.bindTooltip(
+                `<div>
+                     Postal code: 12487 | Listings: 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_247e6323ce58424d086a50a5f85fdf3c = L.circleMarker(
+                [52.4356, 13.5432],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.32455532033676, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_247e6323ce58424d086a50a5f85fdf3c.bindTooltip(
+                `<div>
+                     Postal code: 12489 | Listings: 40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_510c324c584d907fafd9ad5a36eb7e36 = L.circleMarker(
+                [52.4128, 13.5417],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.164414002968975, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_510c324c584d907fafd9ad5a36eb7e36.bindTooltip(
+                `<div>
+                     Postal code: 12524 | Listings: 38
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0996e602ac03692ab884bae911e781e9 = L.circleMarker(
+                [52.3976, 13.5642],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.449489742783178, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_0996e602ac03692ab884bae911e781e9.bindTooltip(
+                `<div>
+                     Postal code: 12526 | Listings: 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8f867e63ff7c7f1595db9d7953665a9a = L.circleMarker(
+                [52.3856, 13.6339],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_8f867e63ff7c7f1595db9d7953665a9a.bindTooltip(
+                `<div>
+                     Postal code: 12527 | Listings: 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_88a2aa9fa7c05eb6ed05857e1ef9c041 = L.circleMarker(
+                [52.4627, 13.5791],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_88a2aa9fa7c05eb6ed05857e1ef9c041.bindTooltip(
+                `<div>
+                     Postal code: 12555 | Listings: 49
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05384474253b1d4a6c277ff3fd01b47c = L.circleMarker(
+                [52.4303, 13.592],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.872983346207417, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_05384474253b1d4a6c277ff3fd01b47c.bindTooltip(
+                `<div>
+                     Postal code: 12557 | Listings: 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_94bfbd884b893d6cc924afb2ad9c5fc6 = L.circleMarker(
+                [52.4149, 13.6634],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.3166247903554, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_94bfbd884b893d6cc924afb2ad9c5fc6.bindTooltip(
+                `<div>
+                     Postal code: 12559 | Listings: 11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c577d55e54455ff81cb1eff512cdc7a1 = L.circleMarker(
+                [52.4586, 13.6362],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_c577d55e54455ff81cb1eff512cdc7a1.bindTooltip(
+                `<div>
+                     Postal code: 12587 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dbf46116ef542aeb9e81b4c0dd42fb72 = L.circleMarker(
+                [52.4438, 13.7034],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_dbf46116ef542aeb9e81b4c0dd42fb72.bindTooltip(
+                `<div>
+                     Postal code: 12589 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cb951b281ec49af678fdae3dcac273af = L.circleMarker(
+                [52.5235, 13.5883],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.60555127546399, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_cb951b281ec49af678fdae3dcac273af.bindTooltip(
+                `<div>
+                     Postal code: 12619 | Listings: 13
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7d3b6951088f70c2dd214e0ed4a13676 = L.circleMarker(
+                [52.5027, 13.5878],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_7d3b6951088f70c2dd214e0ed4a13676.bindTooltip(
+                `<div>
+                     Postal code: 12621 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe4d8511871b7d90d10be50e76325549 = L.circleMarker(
+                [52.5026, 13.6165],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_fe4d8511871b7d90d10be50e76325549.bindTooltip(
+                `<div>
+                     Postal code: 12623 | Listings: 9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bbe482d49151b5566f3d9b6be7290baf = L.circleMarker(
+                [52.5372, 13.6135],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_bbe482d49151b5566f3d9b6be7290baf.bindTooltip(
+                `<div>
+                     Postal code: 12627 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c189b151188995b28a5a7be2a9115d8c = L.circleMarker(
+                [52.5413, 13.5901],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_c189b151188995b28a5a7be2a9115d8c.bindTooltip(
+                `<div>
+                     Postal code: 12629 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1c7e1eea062cb6bd7ec4a4b06c3acfda = L.circleMarker(
+                [52.5501, 13.566],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_1c7e1eea062cb6bd7ec4a4b06c3acfda.bindTooltip(
+                `<div>
+                     Postal code: 12679 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_46d45fbacf3bbb2e46143d5549c09928 = L.circleMarker(
+                [52.5369, 13.5367],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_46d45fbacf3bbb2e46143d5549c09928.bindTooltip(
+                `<div>
+                     Postal code: 12681 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a4a8e7069ff007426b34ef7d44a6d68a = L.circleMarker(
+                [52.5075, 13.5591],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_a4a8e7069ff007426b34ef7d44a6d68a.bindTooltip(
+                `<div>
+                     Postal code: 12683 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b3c3afc11279f09b06e8c0b5ca8fc408 = L.circleMarker(
+                [52.5391, 13.565],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.60555127546399, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_b3c3afc11279f09b06e8c0b5ca8fc408.bindTooltip(
+                `<div>
+                     Postal code: 12685 | Listings: 13
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c6fe6ed0ea45825c81f91007c18a5b3 = L.circleMarker(
+                [52.5564, 13.5645],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_0c6fe6ed0ea45825c81f91007c18a5b3.bindTooltip(
+                `<div>
+                     Postal code: 12687 | Listings: 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df88114aae62177239ddb77ee94c5e50 = L.circleMarker(
+                [52.5665, 13.5675],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_df88114aae62177239ddb77ee94c5e50.bindTooltip(
+                `<div>
+                     Postal code: 12689 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_53679adb0169dfe8094a225f2f7d0884 = L.circleMarker(
+                [52.5815, 13.4908],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_53679adb0169dfe8094a225f2f7d0884.bindTooltip(
+                `<div>
+                     Postal code: 13051 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f823830baeeced934c39c89080e20c9c = L.circleMarker(
+                [52.55, 13.5046],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f823830baeeced934c39c89080e20c9c.bindTooltip(
+                `<div>
+                     Postal code: 13053 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_060ce852a955e8f858337dbf1bc798b1 = L.circleMarker(
+                [52.5401, 13.496],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.385164807134505, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_060ce852a955e8f858337dbf1bc798b1.bindTooltip(
+                `<div>
+                     Postal code: 13055 | Listings: 29
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7efb8839a82801e77799d0b905cacb70 = L.circleMarker(
+                [52.5809, 13.5217],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_7efb8839a82801e77799d0b905cacb70.bindTooltip(
+                `<div>
+                     Postal code: 13059 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f342872a7c237f065a67f95ff0cc3e14 = L.circleMarker(
+                [52.5565, 13.4482],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.123105625617661, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f342872a7c237f065a67f95ff0cc3e14.bindTooltip(
+                `<div>
+                     Postal code: 13086 | Listings: 17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_044bf446a7666691965d6dcdc3b80af6 = L.circleMarker(
+                [52.5603, 13.4708],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.358898943540674, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_044bf446a7666691965d6dcdc3b80af6.bindTooltip(
+                `<div>
+                     Postal code: 13088 | Listings: 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5269557127da24018f4b34fb0495b0fc = L.circleMarker(
+                [52.5707, 13.441],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_5269557127da24018f4b34fb0495b0fc.bindTooltip(
+                `<div>
+                     Postal code: 13089 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e8bcaaf52783eef0a74a9e6a070f7355 = L.circleMarker(
+                [52.6329, 13.4829],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_e8bcaaf52783eef0a74a9e6a070f7355.bindTooltip(
+                `<div>
+                     Postal code: 13125 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a20ca7f8af4a32fc6053c1a31b4cfbcd = L.circleMarker(
+                [52.62, 13.438],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_a20ca7f8af4a32fc6053c1a31b4cfbcd.bindTooltip(
+                `<div>
+                     Postal code: 13127 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_532220a0bd301f2953d1af541a4bc449 = L.circleMarker(
+                [52.5921, 13.4579],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_532220a0bd301f2953d1af541a4bc449.bindTooltip(
+                `<div>
+                     Postal code: 13129 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d7d7d6f11c13516af3225ced44bb8436 = L.circleMarker(
+                [52.5824, 13.3997],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.82842712474619, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_d7d7d6f11c13516af3225ced44bb8436.bindTooltip(
+                `<div>
+                     Postal code: 13156 | Listings: 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4844a770c2ff5aa1bf805fb2a04052ca = L.circleMarker(
+                [52.5932, 13.3835],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.82842712474619, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_4844a770c2ff5aa1bf805fb2a04052ca.bindTooltip(
+                `<div>
+                     Postal code: 13158 | Listings: 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c16132a4e6fedb63dd22c4a60b874846 = L.circleMarker(
+                [52.5695, 13.4084],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.82842712474619, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_c16132a4e6fedb63dd22c4a60b874846.bindTooltip(
+                `<div>
+                     Postal code: 13187 | Listings: 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0509e7985a4d40429cd121eea54142b4 = L.circleMarker(
+                [52.5643, 13.4219],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.3166247903554, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_0509e7985a4d40429cd121eea54142b4.bindTooltip(
+                `<div>
+                     Postal code: 13189 | Listings: 11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_46a22aa02328be2eaa41f4f7b6c5d37a = L.circleMarker(
+                [52.5491, 13.3655],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.123105625617661, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_46a22aa02328be2eaa41f4f7b6c5d37a.bindTooltip(
+                `<div>
+                     Postal code: 13347 | Listings: 17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_db99a1b3982b8f50c225e8a0ef33ecbc = L.circleMarker(
+                [52.558, 13.3473],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_db99a1b3982b8f50c225e8a0ef33ecbc.bindTooltip(
+                `<div>
+                     Postal code: 13349 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_43753fdfa6bc0e0a0d8d2bd9b8886bdd = L.circleMarker(
+                [52.5507, 13.3328],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.872983346207417, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_43753fdfa6bc0e0a0d8d2bd9b8886bdd.bindTooltip(
+                `<div>
+                     Postal code: 13351 | Listings: 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1077e4b1bcf0e5ad8d3f9864842c9e59 = L.circleMarker(
+                [52.5416, 13.3495],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.82842712474619, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_1077e4b1bcf0e5ad8d3f9864842c9e59.bindTooltip(
+                `<div>
+                     Postal code: 13353 | Listings: 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_728a9967a092985926df3306a2a94cc6 = L.circleMarker(
+                [52.5416, 13.3904],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_728a9967a092985926df3306a2a94cc6.bindTooltip(
+                `<div>
+                     Postal code: 13355 | Listings: 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf2ed38dd372c91f8ec4c8ee8c3854a4 = L.circleMarker(
+                [52.5502, 13.3828],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.872983346207417, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_bf2ed38dd372c91f8ec4c8ee8c3854a4.bindTooltip(
+                `<div>
+                     Postal code: 13357 | Listings: 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8d1963398136c01fb80ab1824ea928ba = L.circleMarker(
+                [52.5599, 13.3851],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.82842712474619, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_8d1963398136c01fb80ab1824ea928ba.bindTooltip(
+                `<div>
+                     Postal code: 13359 | Listings: 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c054d03e65ffccfb659fb963d811e301 = L.circleMarker(
+                [52.5739, 13.3224],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_c054d03e65ffccfb659fb963d811e301.bindTooltip(
+                `<div>
+                     Postal code: 13403 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_04715d8a045cb33ed0d45361a81645a4 = L.circleMarker(
+                [52.5596, 13.2967],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_04715d8a045cb33ed0d45361a81645a4.bindTooltip(
+                `<div>
+                     Postal code: 13405 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_684e369bafec020d7cee662e76e3db29 = L.circleMarker(
+                [52.5727, 13.3512],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.464101615137754, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_684e369bafec020d7cee662e76e3db29.bindTooltip(
+                `<div>
+                     Postal code: 13407 | Listings: 12
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f9f370e79a9dd71f2b674c1855a77f9 = L.circleMarker(
+                [52.5679, 13.3714],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.872983346207417, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_0f9f370e79a9dd71f2b674c1855a77f9.bindTooltip(
+                `<div>
+                     Postal code: 13409 | Listings: 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fd285cdbd6c4865c5b1721286142ef00 = L.circleMarker(
+                [52.602, 13.3456],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_fd285cdbd6c4865c5b1721286142ef00.bindTooltip(
+                `<div>
+                     Postal code: 13435 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b492b9571b8fb01f29c787a507e0219b = L.circleMarker(
+                [52.5905, 13.3284],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_b492b9571b8fb01f29c787a507e0219b.bindTooltip(
+                `<div>
+                     Postal code: 13437 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f0531e6d8245ada82e5cb92b60a186ba = L.circleMarker(
+                [52.5976, 13.3584],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f0531e6d8245ada82e5cb92b60a186ba.bindTooltip(
+                `<div>
+                     Postal code: 13439 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f2735e937090bc662111378f684aefde = L.circleMarker(
+                [52.6399, 13.2896],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f2735e937090bc662111378f684aefde.bindTooltip(
+                `<div>
+                     Postal code: 13465 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c73e7e2f20f891ab467d79400d6f5e83 = L.circleMarker(
+                [52.6171, 13.3075],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_c73e7e2f20f891ab467d79400d6f5e83.bindTooltip(
+                `<div>
+                     Postal code: 13467 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f9dbc1adf94442c3698bd19b7d7339ed = L.circleMarker(
+                [52.6119, 13.3422],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f9dbc1adf94442c3698bd19b7d7339ed.bindTooltip(
+                `<div>
+                     Postal code: 13469 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1be11fafcd634115a6074185f87d4fd3 = L.circleMarker(
+                [52.5839, 13.2404],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_1be11fafcd634115a6074185f87d4fd3.bindTooltip(
+                `<div>
+                     Postal code: 13505 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_795b55d30d8276b8e2dc85fa8b36ed3e = L.circleMarker(
+                [52.5765, 13.2717],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_795b55d30d8276b8e2dc85fa8b36ed3e.bindTooltip(
+                `<div>
+                     Postal code: 13507 | Listings: 16
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e9db7821b6d1220290f76410ffcfa809 = L.circleMarker(
+                [52.5892, 13.3006],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_e9db7821b6d1220290f76410ffcfa809.bindTooltip(
+                `<div>
+                     Postal code: 13509 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2aab510b831f33803362754dfdf70c1d = L.circleMarker(
+                [52.531, 13.1794],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.82842712474619, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_2aab510b831f33803362754dfdf70c1d.bindTooltip(
+                `<div>
+                     Postal code: 13581 | Listings: 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_000d0cdee5853d1d10fb6720cc0d5c94 = L.circleMarker(
+                [52.5437, 13.1824],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_000d0cdee5853d1d10fb6720cc0d5c94.bindTooltip(
+                `<div>
+                     Postal code: 13583 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_04b58d6d6f2837294d43afd9c7a64770 = L.circleMarker(
+                [52.5477, 13.2049],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.47213595499958, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_04b58d6d6f2837294d43afd9c7a64770.bindTooltip(
+                `<div>
+                     Postal code: 13585 | Listings: 20
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_76d13351fd1191c9daad50ec5f189e4a = L.circleMarker(
+                [52.5767, 13.1854],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_76d13351fd1191c9daad50ec5f189e4a.bindTooltip(
+                `<div>
+                     Postal code: 13587 | Listings: 49
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b80ac78e47d479f6356a5f56c2322b67 = L.circleMarker(
+                [52.557, 13.1676],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_b80ac78e47d479f6356a5f56c2322b67.bindTooltip(
+                `<div>
+                     Postal code: 13589 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f3788bdfea604e0182d321e085e310fe = L.circleMarker(
+                [52.5345, 13.1405],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f3788bdfea604e0182d321e085e310fe.bindTooltip(
+                `<div>
+                     Postal code: 13591 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d7d85c06960316b3fac23bacaf9afed4 = L.circleMarker(
+                [52.5148, 13.1672],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_d7d85c06960316b3fac23bacaf9afed4.bindTooltip(
+                `<div>
+                     Postal code: 13593 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_401ee0bb742cb43ffb8e5bac77a59671 = L.circleMarker(
+                [52.5116, 13.1962],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_401ee0bb742cb43ffb8e5bac77a59671.bindTooltip(
+                `<div>
+                     Postal code: 13595 | Listings: 9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7c87c7eccc23de88857571285161cf33 = L.circleMarker(
+                [52.5272, 13.2195],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_7c87c7eccc23de88857571285161cf33.bindTooltip(
+                `<div>
+                     Postal code: 13597 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f162d428bee4408389b9e29d0879827c = L.circleMarker(
+                [52.5463, 13.235],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.741657386773941, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f162d428bee4408389b9e29d0879827c.bindTooltip(
+                `<div>
+                     Postal code: 13599 | Listings: 14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9738a02ac34f5839c298bf0405eeef10 = L.circleMarker(
+                [52.5398, 13.2991],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_9738a02ac34f5839c298bf0405eeef10.bindTooltip(
+                `<div>
+                     Postal code: 13627 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f22890a3a1929f2a049ae3253edda5a1 = L.circleMarker(
+                [52.5422, 13.2661],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f22890a3a1929f2a049ae3253edda5a1.bindTooltip(
+                `<div>
+                     Postal code: 13629 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d4bc6d075fe0e24c395da41b0ddef0c2 = L.circleMarker(
+                [52.5208, 13.2683],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_d4bc6d075fe0e24c395da41b0ddef0c2.bindTooltip(
+                `<div>
+                     Postal code: 14050 | Listings: 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa8993e8061b2de94cfc502dc7f0bb20 = L.circleMarker(
+                [52.5156, 13.2569],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_fa8993e8061b2de94cfc502dc7f0bb20.bindTooltip(
+                `<div>
+                     Postal code: 14052 | Listings: 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f8dbcdd6274b90e28057fd2621559414 = L.circleMarker(
+                [52.5089, 13.2441],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f8dbcdd6274b90e28057fd2621559414.bindTooltip(
+                `<div>
+                     Postal code: 14055 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_565f5e9bb6d4adaac042c686bea6d36a = L.circleMarker(
+                [52.5073, 13.2879],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.741657386773941, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_565f5e9bb6d4adaac042c686bea6d36a.bindTooltip(
+                `<div>
+                     Postal code: 14057 | Listings: 14
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2cf89c6f3e9b800a834160ae6ceb5ec3 = L.circleMarker(
+                [52.5205, 13.2878],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.3166247903554, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_2cf89c6f3e9b800a834160ae6ceb5ec3.bindTooltip(
+                `<div>
+                     Postal code: 14059 | Listings: 11
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8534f245bf2064d7618e368258ee66ed = L.circleMarker(
+                [52.4708, 13.1516],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_8534f245bf2064d7618e368258ee66ed.bindTooltip(
+                `<div>
+                     Postal code: 14089 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_52c6706bc2cf8e28fd84c38e815b40e6 = L.circleMarker(
+                [52.4197, 13.144],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_52c6706bc2cf8e28fd84c38e815b40e6.bindTooltip(
+                `<div>
+                     Postal code: 14109 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_817610ee691c5638b752096283cbb8b2 = L.circleMarker(
+                [52.4463, 13.2026],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.449489742783178, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_817610ee691c5638b752096283cbb8b2.bindTooltip(
+                `<div>
+                     Postal code: 14129 | Listings: 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1681d9dddb26f0c4f10795cf19b98ffd = L.circleMarker(
+                [52.4368, 13.2385],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.414213562373095, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_1681d9dddb26f0c4f10795cf19b98ffd.bindTooltip(
+                `<div>
+                     Postal code: 14163 | Listings: 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e96955cb3462178b825dbf40ad673d84 = L.circleMarker(
+                [52.4175, 13.2536],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.23606797749979, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_e96955cb3462178b825dbf40ad673d84.bindTooltip(
+                `<div>
+                     Postal code: 14165 | Listings: 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_118c1d94c181956aa9183f8341b404b9 = L.circleMarker(
+                [52.4212, 13.2765],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.16227766016838, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_118c1d94c181956aa9183f8341b404b9.bindTooltip(
+                `<div>
+                     Postal code: 14167 | Listings: 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c0eaca56bb39a195dc7b45ba69417ce2 = L.circleMarker(
+                [52.4496, 13.2573],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.645751311064591, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_c0eaca56bb39a195dc7b45ba69417ce2.bindTooltip(
+                `<div>
+                     Postal code: 14169 | Listings: 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_428e03aa12f560a38640889feffa3974 = L.circleMarker(
+                [52.4831, 13.2365],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_428e03aa12f560a38640889feffa3974.bindTooltip(
+                `<div>
+                     Postal code: 14193 | Listings: 9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_add2b7736ae1aefa4f8e6057ba309150 = L.circleMarker(
+                [52.4589, 13.2829],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.82842712474619, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_add2b7736ae1aefa4f8e6057ba309150.bindTooltip(
+                `<div>
+                     Postal code: 14195 | Listings: 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f8ad817d6e80aa20f955eb46142b1901 = L.circleMarker(
+                [52.4734, 13.3118],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.732050807568877, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_f8ad817d6e80aa20f955eb46142b1901.bindTooltip(
+                `<div>
+                     Postal code: 14197 | Listings: 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7022870ce1c0d387cfe85096432b1509 = L.circleMarker(
+                [52.4777, 13.2951],
+                {"bubblingMouseEvents": true, "color": "#2563eb", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2563eb", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.60555127546399, "stroke": true, "weight": 3}
+            ).addTo(map_a718ae128f4222bc89a5c7e4311ec8a3);
+        
+    
+            circle_marker_7022870ce1c0d387cfe85096432b1509.bindTooltip(
+                `<div>
+                     Postal code: 14199 | Listings: 13
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

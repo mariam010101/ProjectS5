@@ -1,0 +1,17 @@
+flag,value,count,median_rent,median_eur_m2
+mentions_balcony,0,1286,1200.0,19.950000000000003
+mentions_balcony,1,403,1270.0,20.7
+mentions_terrace,0,1554,1200.0,20.0
+mentions_terrace,1,135,1492.0,21.09
+mentions_garden,0,1617,1200.0,20.15
+mentions_garden,1,72,1467.0,18.585
+mentions_new_build,0,1528,1200.0,19.97
+mentions_new_build,1,161,1378.0,22.02
+mentions_furnishing,0,1403,1249.0,19.51
+mentions_furnishing,1,286,1080.0,23.11
+mentions_time_limit,0,1657,1214.0,20.06
+mentions_time_limit,1,32,992.0,16.240000000000002
+mentions_wbs,0,1640,1229.0,20.24
+mentions_wbs,1,49,522.0,9.08
+mentions_rent_incentive,0,1680,1207.0,20.0
+mentions_rent_incentive,1,9,1296.0,19.88

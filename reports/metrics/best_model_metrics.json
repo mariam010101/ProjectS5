@@ -1,0 +1,14 @@
+{
+  "best_model": "CatBoost",
+  "target": "advertised_monthly_rent_eur",
+  "total_original_rows": 1669,
+  "modeling_rows": 1628,
+  "training_rows": 1301,
+  "testing_rows": 327,
+  "features": 24,
+  "mae": 261.0461436754352,
+  "rmse": 407.64098382132244,
+  "r2": 0.7724960428324198,
+  "median_absolute_error": 168.5889697734242,
+  "mape_percent": 19.186565032962175
+}

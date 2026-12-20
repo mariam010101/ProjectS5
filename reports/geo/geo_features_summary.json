@@ -1,0 +1,13 @@
+{
+  "total_listings": 1669,
+  "total_columns": 70,
+  "geocoded_listings": 1669,
+  "districts_available": 12,
+  "metro_points": 178,
+  "university_objects": 122,
+  "district_assigned": 1669,
+  "outside_berlin": 0,
+  "geo_precision": "postal_code",
+  "distance_method": "projected straight-line",
+  "center_reference": "Alexanderplatz"
+}

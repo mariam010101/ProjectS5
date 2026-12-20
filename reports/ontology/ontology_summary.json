@@ -1,0 +1,10 @@
+{
+  "listings": 1669,
+  "columns": 75,
+  "ontology_classes": 10,
+  "object_properties": 6,
+  "data_properties": 11,
+  "rdf_triples": 30534,
+  "apartment_individuals": 1669,
+  "wbs_review_required": 41
+}
