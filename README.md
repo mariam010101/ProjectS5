@@ -13,7 +13,7 @@ Group Members · Mariam Ghevondyan and Maria Danielyan
 ![Status](https://img.shields.io/badge/Status-Academic%20implementation%20complete-2E7D32)
 
 
-Google Colab : [click here] (https://colab.research.google.com/drive/1EcQbp70G00Cg9YU5YsaI0yu_jZ5KMm72?usp=sharing)
+Google Colab : [click here](https://colab.research.google.com/drive/1EcQbp70G00Cg9YU5YsaI0yu_jZ5KMm72?usp=sharing)
 
 
 ## Project overview
